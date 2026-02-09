@@ -1,0 +1,378 @@
+<!doctype html>
+<!-- نحدد أن نوع الملف هو HTML5 -->
+<html lang="ar" dir="rtl">
+<!-- نحدد لغة الصفحة عربي واتجاه الكتابة من اليمين لليسار -->
+
+<head>
+  <meta charset="utf-8" />
+  <!-- يدعم الحروف العربية بشكل صحيح -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- يجعل الموقع متجاوب مع الجوال والتابلت -->
+
+  <title>دليل معالم الرياض</title>
+  <!-- عنوان الصفحة الذي يظهر في تبويب المتصفح -->
+
+  <!-- -------------------------------------------------------------------------------------------
+       CSS - تصميم الصفحة (ألوان، مسافات، ترتيب العناصر)
+       ------------------------------------------------------------------------------------------- -->
+  <style>
+    /* تعريف ألوان وثيم بسيط للموقع */
+    :root {
+      --bg: #f6f7fb;        /* لون خلفية الصفحة */
+      --card: #ffffff;     /* لون خلفية البطاقات */
+      --text: #111827;     /* لون النص الأساسي */
+      --muted: #6b7280;    /* لون نص ثانوي */
+      --accent: #2563eb;   /* اللون الأساسي للأزرار */
+      --border: #e5e7eb;   /* لون حدود العناصر */
+    }
+
+    /* نجعل حساب الأحجام أسهل لكل العناصر */
+    * { box-sizing: border-box; }
+
+    /* نخلي التنقل بين الأقسام بسلاسة */
+    html { scroll-behavior: smooth; }
+
+    /* تنسيق عام للصفحة */
+    body {
+      margin: 0; /* إزالة الفراغ الافتراضي */
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; /* خطوط مناسبة للعربي */
+      color: var(--text); /* لون النص */
+      background: var(--bg); /* لون الخلفية */
+      line-height: 1.7; /* تباعد الأسطر */
+    }
+
+    /* حاوية لتوسيط المحتوى */
+    .container {
+      width: min(1000px, 92%); /* أقصى عرض 1000px أو 92% من الشاشة */
+      margin: 0 auto; /* توسيط أفقي */
+    }
+
+    /* شريط التنقل العلوي */
+    .navbar {
+      position: sticky; /* يثبت الشريط عند التمرير */
+      top: 0; /* يثبت في أعلى الصفحة */
+      background: rgba(255,255,255,0.9); /* خلفية شبه شفافة */
+      border-bottom: 1px solid var(--border); /* خط سفلي */
+      z-index: 10; /* فوق باقي العناصر */
+    }
+
+    /* ترتيب محتوى الشريط العلوي */
+    .nav-inner {
+      display: flex; /* ترتيب أفقي */
+      align-items: center; /* توسيط عمودي */
+      justify-content: space-between; /* توزيع العناصر */
+      padding: 12px 0; /* مسافة داخلية */
+    }
+
+    /* اسم الموقع */
+    .brand { font-weight: 700; }
+
+    /* روابط الشريط */
+    .nav-links a {
+      color: var(--text); /* لون الرابط */
+      text-decoration: none; /* إزالة خط تحت الرابط */
+      margin-inline-start: 14px; /* مسافة بين الروابط */
+      font-weight: 600;
+    }
+
+    /* لون الرابط عند المرور عليه */
+    .nav-links a:hover { color: var(--accent); }
+
+    /* قسم الواجهة الرئيسية */
+    .hero { padding: 48px 0 24px; }
+
+    /* ترتيب محتوى الواجهة */
+    .hero-inner {
+      display: grid; /* استخدام شبكة */
+      grid-template-columns: 1.2fr 1fr; /* عمودين */
+      gap: 22px; /* مسافة بين الأعمدة */
+      align-items: center; /* توسيط عمودي */
+    }
+
+    /* عنوان الواجهة */
+    .hero-text h1 {
+      margin: 0 0 10px; /* مسافات حول العنوان */
+      font-size: clamp(24px, 4vw, 40px); /* حجم متجاوب */
+      line-height: 1.2;
+    }
+
+    /* وصف الواجهة */
+    .hero-text p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    /* مجموعة الأزرار */
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* تنسيق الصورة */
+    .hero-image img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* تنسيق الأزرار */
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* زر أساسي */
+    .btn.primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    /* تأثير عند المرور */
+    .btn.primary:hover { filter: brightness(0.95); }
+
+    /* زر ثانوي */
+    .btn.secondary { background: white; color: var(--text); }
+
+    /* قسم المميزات */
+    .features { padding: 26px 0; }
+
+    .features .container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    /* قسم الفورم */
+    .contact { padding: 26px 0 48px; }
+
+    .contact .container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    /* تنسيق النموذج */
+    .form { display: grid; gap: 10px; margin-top: 10px; }
+
+    label { font-weight: 700; }
+
+    input {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    input:focus { border-color: var(--accent); }
+
+    .form-message { margin: 6px 0 0; font-weight: 700; }
+
+    /* النافذة المنبثقة */
+    .modal-overlay {
+      position: fixed; /* ثابتة فوق الصفحة */
+      inset: 0; /* تغطي كامل الشاشة */
+      background: rgba(17, 24, 39, 0.55); /* خلفية شفافة داكنة */
+      display: none; /* مخفية افتراضيًا */
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* عندما تفتح النافذة */
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      width: min(520px, 95%);
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 16px;
+      position: relative;
+    }
+
+    /* زر إغلاق النافذة */
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      left: 10px; /* مناسب لواجهة RTL */
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    /* تجاوب مع الشاشات الصغيرة */
+    @media (max-width: 800px) {
+      .hero-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- شريط التنقل -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">دليل معالم الرياض</div>
+      <nav class="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main id="home">
+
+    <!-- واجهة الموقع -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>اكتشف أجمل معالم الرياض بسهولة</h1>
+          <p>
+            منصة بسيطة تساعدك في التعرف على أبرز معالم مدينة الرياض
+            مع معلومات مختصرة ونصائح للزيارة.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#contact">اشترك لتصلك التحديثات</a>
+            <button class="btn secondary" id="openModalBtn" type="button">
+              شاهد مثال لمعْلم
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="riyadh.jpg" alt="صورة لمعالم مدينة الرياض">
+
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم إضافي -->
+    <section class="features">
+      <div class="container">
+        <h2>لماذا تختارنا؟</h2>
+        <ul>
+          <li>معالم مختارة بعناية تناسب جميع الاهتمامات</li>
+          <li>معلومات مختصرة تساعدك في اتخاذ قرار سريع</li>
+          <li>تجربة استخدام سهلة على الجوال والكمبيوتر</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- قسم الفورم -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>اشترك لتصلك التحديثات</h2>
+
+        <form id="subscribeForm" class="form">
+          <label for="name">الاسم</label>
+          <input id="name" type="text" placeholder="اكتب اسمك هنا" />
+
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" type="email" placeholder="example@email.com" />
+
+          <button class="btn primary" type="submit">إرسال</button>
+
+          <p id="formMessage" class="form-message"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- النافذة المنبثقة -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="closeModalBtn" type="button">×</button>
+      <h3>مثال لمعْلم في الرياض</h3>
+      <p>
+        قصر المصمك — معلم تاريخي في قلب الرياض ويُعد من أبرز الوجهات السياحية.
+      </p>
+    </div>
+  </div>
+
+  <!-- -------------------------------------------------------------------------------------------
+       JavaScript - التفاعل مع الصفحة (فتح/إغلاق النافذة + التحقق من الفورم)
+       ------------------------------------------------------------------------------------------- -->
+  <script>
+    // نجيب زر فتح النافذة من الصفحة
+    const openModalBtn = document.getElementById("openModalBtn");
+
+    // نجيب زر إغلاق النافذة
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    // نجيب طبقة الخلفية للنافذة
+    const modalOverlay = document.getElementById("modalOverlay");
+
+    // عند الضغط على زر "شاهد مثال لمعْلم" نفتح النافذة
+    openModalBtn.addEventListener("click", () => {
+      modalOverlay.classList.add("open"); // نضيف كلاس لعرض النافذة
+    });
+
+    // عند الضغط على زر الإغلاق نغلق النافذة
+    closeModalBtn.addEventListener("click", () => {
+      modalOverlay.classList.remove("open"); // نحذف الكلاس لإخفاء النافذة
+    });
+
+    // إذا ضغط المستخدم خارج مربع النافذة نقفلها
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) {
+        modalOverlay.classList.remove("open");
+      }
+    });
+
+    // نجيب عناصر الفورم للتحقق من الإدخال
+    const form = document.getElementById("subscribeForm");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const messageBox = document.getElementById("formMessage");
+
+    // عند إرسال الفورم
+    form.addEventListener("submit", (e) => {
+      e.preventDefault(); // نمنع تحديث الصفحة
+
+      const name = nameInput.value.trim(); // نأخذ قيمة الاسم
+      const email = emailInput.value.trim(); // نأخذ قيمة الإيميل
+
+      // إذا أحد الحقول فاضي
+      if (name === "" || email === "") {
+        messageBox.textContent = "الرجاء تعبئة جميع الحقول.";
+        messageBox.style.color = "red";
+        return;
+      }
+
+      // تحقق بسيط من صحة البريد
+      if (!email.includes("@") || !email.includes(".")) {
+        messageBox.textContent = "الرجاء إدخال بريد إلكتروني صحيح.";
+        messageBox.style.color = "red";
+        return;
+      }
+
+      // في حال كانت البيانات صحيحة
+      messageBox.textContent = "تم الإرسال بنجاح! سنقوم بإرسال آخر التحديثات قريبًا.";
+      messageBox.style.color = "green";
+
+      // نفرغ الحقول بعد الإرسال
+      form.reset();
+    });
+  </script>
+</body>
+</html>
+
